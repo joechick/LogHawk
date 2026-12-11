@@ -1,0 +1,523 @@
+{
+    "report_id": "20261211_155155_995273_e3bce50c",
+    "tool": "LogHawk",
+    "tool_version": "0.4.0",
+    "author": "Jennifer Kinsey",
+    "generated_utc": "2026-12-11T15:51:55.995273+00:00",
+    "source": {
+        "filename": "auth.log",
+        "filepath": "test_logs/auth.log",
+        "sha256": "1562bc41338e3d7a3b042b8d84954eb03bb79408b95110c8c9b5c5828ff30a35",
+        "log_format": "Linux Authentication Log"
+    },
+    "detection_configuration": {
+        "failure_threshold": 5,
+        "spray_threshold": 5,
+        "http_threshold": 5,
+        "window_seconds": 300
+    },
+    "file_statistics": {
+        "filename": "auth.log",
+        "filepath": "test_logs/auth.log",
+        "size_bytes": 1738,
+        "modified_utc": "2026-12-11T15:29:54.067802+00:00",
+        "total_lines": 19,
+        "blank_lines": 1,
+        "nonempty_lines": 18,
+        "duration_seconds": 0.0031
+    },
+    "event_summary": {
+        "total_events": 18,
+        "recognized_events": 17,
+        "malformed_entries": 1,
+        "unrecognized_entries": 0,
+        "unique_source_ips": 5,
+        "unique_usernames": 7,
+        "event_counts": {
+            "AUTH_SUCCESS": 3,
+            "AUTH_FAILURE": 11,
+            "PRIVILEGE_COMMAND": 1,
+            "PRIVILEGE_DENIED": 1,
+            "CONNECTION_CLOSED": 1,
+            "MALFORMED": 1
+        },
+        "ip_counts": {
+            "192.0.2.10": 1,
+            "198.51.100.25": 6,
+            "203.0.113.50": 5,
+            "192.0.2.75": 1,
+            "192.0.2.20": 2
+        },
+        "username_counts": {
+            "admin": 3,
+            "root": 6,
+            "guest": 2,
+            "developer": 2,
+            "backup": 1,
+            "operator": 1,
+            "test": 1
+        }
+    },
+    "threat_summary": {
+        "total_findings": 4,
+        "high_priority": 3,
+        "medium_priority": 1,
+        "low_priority": 0,
+        "suspicious_ips": [
+            "198.51.100.25",
+            "203.0.113.50"
+        ],
+        "affected_accounts": [
+            "admin",
+            "backup",
+            "developer",
+            "guest",
+            "operator",
+            "root"
+        ],
+        "unique_flagged_events": 12,
+        "rule_counts": {
+            "LH001": 1,
+            "LH003": 1,
+            "LH002": 1,
+            "LH004": 1
+        }
+    },
+    "findings": [
+        {
+            "rule_id": "LH001",
+            "finding": "Potential Brute Force",
+            "priority": "HIGH",
+            "description": "Repeated authentication failures targeting the same account from the same source IP.",
+            "recommendation": "Review authentication records, verify account activity, and evaluate rate limiting and MFA.",
+            "source_ips": [
+                "198.51.100.25"
+            ],
+            "usernames": [
+                "root"
+            ],
+            "hostnames": [
+                "server01"
+            ],
+            "request_paths": [],
+            "event_count": 5,
+            "first_timestamp": "Dec 11 08:05:01",
+            "last_timestamp": "Dec 11 08:05:17",
+            "line_numbers": [
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "rule_id": "LH003",
+            "finding": "Successful Login After Repeated Failures",
+            "priority": "HIGH",
+            "description": "A successful authentication occurred after repeated failures for the same account and IP.",
+            "recommendation": "Verify the successful session with the account owner and review subsequent account activity.",
+            "source_ips": [
+                "198.51.100.25"
+            ],
+            "usernames": [
+                "root"
+            ],
+            "hostnames": [
+                "server01"
+            ],
+            "request_paths": [],
+            "event_count": 6,
+            "first_timestamp": "Dec 11 08:05:01",
+            "last_timestamp": "Dec 11 08:05:21",
+            "line_numbers": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "rule_id": "LH002",
+            "finding": "Potential Password Spraying",
+            "priority": "HIGH",
+            "description": "Authentication failures targeting multiple distinct accounts from the same source IP.",
+            "recommendation": "Review affected accounts, investigate the source activity, and evaluate MFA coverage.",
+            "source_ips": [
+                "203.0.113.50"
+            ],
+            "usernames": [
+                "admin",
+                "backup",
+                "developer",
+                "guest",
+                "operator"
+            ],
+            "hostnames": [
+                "server01"
+            ],
+            "request_paths": [],
+            "event_count": 5,
+            "first_timestamp": "Dec 11 08:10:01",
+            "last_timestamp": "Dec 11 08:10:17",
+            "line_numbers": [
+                9,
+                10,
+                11,
+                12,
+                13
+            ]
+        },
+        {
+            "rule_id": "LH004",
+            "finding": "Unauthorized Privilege Escalation Attempt",
+            "priority": "MEDIUM",
+            "description": "A privilege escalation request was denied.",
+            "recommendation": "Review sudo permissions, account activity, and the context of the denied command.",
+            "source_ips": [],
+            "usernames": [
+                "guest"
+            ],
+            "hostnames": [
+                "server01"
+            ],
+            "request_paths": [],
+            "event_count": 1,
+            "first_timestamp": "Dec 11 08:20:01",
+            "last_timestamp": "Dec 11 08:20:01",
+            "line_numbers": [
+                15
+            ]
+        }
+    ],
+    "events": [
+        {
+            "line_number": 2,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:00:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_SUCCESS",
+            "source_ip": "192.0.2.10",
+            "source_port": 51001,
+            "username": "admin",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Accepted password for admin from 192.0.2.10 port 51001 ssh2"
+        },
+        {
+            "line_number": 3,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:05:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "198.51.100.25",
+            "source_port": 52001,
+            "username": "root",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for root from 198.51.100.25 port 52001 ssh2"
+        },
+        {
+            "line_number": 4,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:05:05",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "198.51.100.25",
+            "source_port": 52002,
+            "username": "root",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for root from 198.51.100.25 port 52002 ssh2"
+        },
+        {
+            "line_number": 5,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:05:09",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "198.51.100.25",
+            "source_port": 52003,
+            "username": "root",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for root from 198.51.100.25 port 52003 ssh2"
+        },
+        {
+            "line_number": 6,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:05:13",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "198.51.100.25",
+            "source_port": 52004,
+            "username": "root",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for root from 198.51.100.25 port 52004 ssh2"
+        },
+        {
+            "line_number": 7,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:05:17",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "198.51.100.25",
+            "source_port": 52005,
+            "username": "root",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for root from 198.51.100.25 port 52005 ssh2"
+        },
+        {
+            "line_number": 8,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:05:21",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_SUCCESS",
+            "source_ip": "198.51.100.25",
+            "source_port": 52006,
+            "username": "root",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Accepted password for root from 198.51.100.25 port 52006 ssh2"
+        },
+        {
+            "line_number": 9,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:10:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "203.0.113.50",
+            "source_port": 53001,
+            "username": "admin",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for admin from 203.0.113.50 port 53001 ssh2"
+        },
+        {
+            "line_number": 10,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:10:05",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "203.0.113.50",
+            "source_port": 53002,
+            "username": "guest",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for guest from 203.0.113.50 port 53002 ssh2"
+        },
+        {
+            "line_number": 11,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:10:09",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "203.0.113.50",
+            "source_port": 53003,
+            "username": "developer",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for developer from 203.0.113.50 port 53003 ssh2"
+        },
+        {
+            "line_number": 12,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:10:13",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "203.0.113.50",
+            "source_port": 53004,
+            "username": "backup",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for backup from 203.0.113.50 port 53004 ssh2"
+        },
+        {
+            "line_number": 13,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:10:17",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "203.0.113.50",
+            "source_port": 53005,
+            "username": "operator",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for operator from 203.0.113.50 port 53005 ssh2"
+        },
+        {
+            "line_number": 14,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:15:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sudo",
+            "event_type": "PRIVILEGE_COMMAND",
+            "source_ip": null,
+            "source_port": null,
+            "username": "admin",
+            "authentication_method": null,
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/apt update"
+        },
+        {
+            "line_number": 15,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:20:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sudo",
+            "event_type": "PRIVILEGE_DENIED",
+            "source_ip": null,
+            "source_port": null,
+            "username": "guest",
+            "authentication_method": null,
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "guest : user NOT in sudoers ; TTY=pts/1 ; PWD=/home/guest ; USER=root ; COMMAND=/usr/bin/id"
+        },
+        {
+            "line_number": 16,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:25:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_FAILURE",
+            "source_ip": "192.0.2.75",
+            "source_port": 54001,
+            "username": "test",
+            "authentication_method": "password",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Failed password for invalid user test from 192.0.2.75 port 54001 ssh2"
+        },
+        {
+            "line_number": 17,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:30:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "AUTH_SUCCESS",
+            "source_ip": "192.0.2.20",
+            "source_port": 55001,
+            "username": "developer",
+            "authentication_method": "publickey",
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Accepted publickey for developer from 192.0.2.20 port 55001 ssh2"
+        },
+        {
+            "line_number": 18,
+            "log_format": "Linux Authentication Log",
+            "timestamp": "Dec 11 08:35:01",
+            "timestamp_utc": null,
+            "hostname": "server01",
+            "process": "sshd",
+            "event_type": "CONNECTION_CLOSED",
+            "source_ip": "192.0.2.20",
+            "source_port": 55001,
+            "username": null,
+            "authentication_method": null,
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "Connection closed by 192.0.2.20 port 55001"
+        },
+        {
+            "line_number": 19,
+            "log_format": "Linux Authentication Log",
+            "timestamp": null,
+            "timestamp_utc": null,
+            "hostname": null,
+            "process": null,
+            "event_type": "MALFORMED",
+            "source_ip": null,
+            "source_port": null,
+            "username": null,
+            "authentication_method": null,
+            "http_method": null,
+            "request_path": null,
+            "http_status": null,
+            "response_bytes": null,
+            "message": "This is a malformed log entry for testing"
+        }
+    ],
+    "disclaimer": "LogHawk findings are heuristic security indicators requiring further investigation. Findings do not establish malicious activity or confirm compromise. An absence of findings does not establish security.",
+    "privacy_notice": "This report may contain sensitive log data, usernames, IP addresses, file paths, and security event information. Store securely."
+}

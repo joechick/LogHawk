@@ -1,0 +1,47 @@
+test_http_forbidden (test_loghawk.TestApacheParsing.test_http_forbidden) ... ok
+test_http_not_found (test_loghawk.TestApacheParsing.test_http_not_found) ... ok
+test_http_server_error (test_loghawk.TestApacheParsing.test_http_server_error) ... ok
+test_http_success (test_loghawk.TestApacheParsing.test_http_success) ... ok
+test_http_unauthorized (test_loghawk.TestApacheParsing.test_http_unauthorized) ... ok
+test_invalid_http_status (test_loghawk.TestApacheParsing.test_invalid_http_status) ... ok
+test_malformed_web_entry (test_loghawk.TestApacheParsing.test_malformed_web_entry) ... ok
+test_timestamp_conversion (test_loghawk.TestApacheParsing.test_timestamp_conversion) ... ok
+test_failed_authentication (test_loghawk.TestAuthenticationParsing.test_failed_authentication) ... ok
+test_invalid_source_ip (test_loghawk.TestAuthenticationParsing.test_invalid_source_ip) ... ok
+test_invalid_user (test_loghawk.TestAuthenticationParsing.test_invalid_user) ... ok
+test_malformed_authentication_entry (test_loghawk.TestAuthenticationParsing.test_malformed_authentication_entry) ... ok
+test_privilege_command (test_loghawk.TestAuthenticationParsing.test_privilege_command) ... ok
+test_privilege_denied (test_loghawk.TestAuthenticationParsing.test_privilege_denied) ... ok
+test_successful_authentication (test_loghawk.TestAuthenticationParsing.test_successful_authentication) ... ok
+test_unrecognized_authentication_entry (test_loghawk.TestAuthenticationParsing.test_unrecognized_authentication_entry) ... ok
+test_invalid_ip (test_loghawk.TestIPValidation.test_invalid_ip) ... ok
+test_valid_ipv4 (test_loghawk.TestIPValidation.test_valid_ipv4) ... ok
+test_valid_ipv6 (test_loghawk.TestIPValidation.test_valid_ipv6) ... ok
+test_complete_analysis_workflow (test_loghawk.TestIntegration.test_complete_analysis_workflow) ... ok
+test_csv_formula_mitigation (test_loghawk.TestReporting.test_csv_formula_mitigation) ... ok
+test_csv_normal_value (test_loghawk.TestReporting.test_csv_normal_value) ... ok
+test_csv_report (test_loghawk.TestReporting.test_csv_report) ... ok
+test_empty_findings_report (test_loghawk.TestReporting.test_empty_findings_report) ... ok
+test_export_both_formats (test_loghawk.TestReporting.test_export_both_formats) ... ok
+test_hash_changes_after_modification (test_loghawk.TestReporting.test_hash_changes_after_modification) ... ok
+test_json_report (test_loghawk.TestReporting.test_json_report) ... ok
+test_source_hash (test_loghawk.TestReporting.test_source_hash) ... ok
+test_below_failure_threshold (test_loghawk.TestThreatDetection.test_below_failure_threshold) ... ok
+test_brute_force_detection (test_loghawk.TestThreatDetection.test_brute_force_detection) ... ok
+test_different_hostnames (test_loghawk.TestThreatDetection.test_different_hostnames) ... ok
+test_different_source_ips (test_loghawk.TestThreatDetection.test_different_source_ips) ... ok
+test_failures_outside_time_window (test_loghawk.TestThreatDetection.test_failures_outside_time_window) ... ok
+test_normal_activity (test_loghawk.TestThreatDetection.test_normal_activity) ... ok
+test_password_spraying (test_loghawk.TestThreatDetection.test_password_spraying) ... ok
+test_privilege_escalation_detection (test_loghawk.TestThreatDetection.test_privilege_escalation_detection) ... ok
+test_repeated_account_not_spraying (test_loghawk.TestThreatDetection.test_repeated_account_not_spraying) ... ok
+test_repeated_forbidden_requests (test_loghawk.TestThreatDetection.test_repeated_forbidden_requests) ... ok
+test_repeated_unauthorized_requests (test_loghawk.TestThreatDetection.test_repeated_unauthorized_requests) ... ok
+test_success_after_failures (test_loghawk.TestThreatDetection.test_success_after_failures) ... ok
+test_success_outside_time_window (test_loghawk.TestThreatDetection.test_success_outside_time_window) ... ok
+test_unique_flagged_event_count (test_loghawk.TestThreatDetection.test_unique_flagged_event_count) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.039s
+
+OK
