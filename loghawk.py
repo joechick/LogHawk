@@ -1,7 +1,7 @@
 
 # LogHawk
 # Author: Jennifer Kinsey
-# Version: 0.2.0
+# Version: 0.3.0
 # Description: Security Log Analysis and Threat Detection Tool
 
 import re
@@ -11,8 +11,9 @@ import time
 from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
+from detection import analyze_threats, display_findings
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 AUTHOR = "Jennifer Kinsey"
 
 SUPPORTED_FORMATS = {
@@ -578,6 +579,12 @@ def analysis_workflow():
 
         display_events(events)
         display_event_summary(summary)
+
+        print()
+        print("[INFO] Evaluating security detection rules...")
+
+        findings = analyze_threats(events)
+        display_findings(findings)
 
         print()
         print("[SUCCESS] Log analysis completed.")
