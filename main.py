@@ -1,7 +1,7 @@
 
 # LogHawk Application Launcher
 # Author: Jennifer Kinsey
-# Version: 0.4.0
+# Version: 1.0.0
 # Description: Security Log Analysis and Threat Detection
 
 import time
@@ -30,7 +30,7 @@ from reporting import (
     display_report_summary
 )
 
-VERSION = "0.4.0"
+VERSION = "1.0.0"
 AUTHOR = "Jennifer Kinsey"
 
 

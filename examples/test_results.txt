@@ -42,6 +42,6 @@ test_success_outside_time_window (test_loghawk.TestThreatDetection.test_success_
 test_unique_flagged_event_count (test_loghawk.TestThreatDetection.test_unique_flagged_event_count) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 0.039s
+Ran 42 tests in 0.030s
 
 OK
